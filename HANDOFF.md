@@ -1,6 +1,6 @@
 # 📋 원서살롱 Voca Notes App — 세션 핸드오프 (Handoff) 문서
 
-- **최종 업데이트**: 2026-11-26 00:58
+- **최종 업데이트**: 2026-11-30 00:02
 - **프로젝트**: 원서살롱 프라이빗 어휘 노트 & 플래시카드 웹앱 (`WONSEO SALON VOCA NOTES`)
 - **라이브 서비스 URL**: https://wonseo-salon.netlify.app/
 - **GitHub 저장소**: https://github.com/galaxy-eunhacho/wonseo-salon (`main` 브랜치)
@@ -10,9 +10,25 @@
 
 ---
 
-## 1. 📌 최근 완료된 작업 요약 (2026-11-26)
+## 1. 📌 최근 완료된 작업 요약 (2026-11-30)
 
-### 📚 0) American Hagwon — BOOK III 전 챕터(Ch 1~18) 어휘 데이터 최종 완성 (총 617개 어휘)
+### 📚 0) American Hagwon — BOOK IV (Epigraph + Ch 1~7) 어휘 데이터 추가 및 목차 활성화 (총 215개 어휘)
+- **어휘 범위**: ID `2018` ~ `2232` (BOOK IV 215개 행, 전체 누적 **2,232개 어휘**)
+- **챕터 구성 (Epigraph + 7개 챕터)**:
+  - `Epigraph` (`b4q1`): 1개
+  - `Ch 1. The Rose Salon` (`b4c1`): 22개
+  - `Ch 2. Compromise` (`b4c2`): 27개
+  - `Ch 3. Turns` (`b4c3`): 31개
+  - `Ch 4. Hagwon Expansion` (`b4c4`): 37개
+  - `Ch 5. College Tour` (`b4c5`): 34개
+  - `Ch 6. Peter's House` (`b4c6`): 27개
+  - `Ch 7. Nomination` (`b4c7`): 36개
+- **DB 및 파일 반영**:
+  - `VN-american-hagwon-Book IV-Ch1-7.csv`의 215개 어휘를 ID `2018`~`2232`로 연속 부여하여 [VN-american-hagwon.csv](file:///c:/Users/USER/Documents/%EC%9B%90%EC%84%9C%EC%82%B4%EB%A1%B1/Voca%20Notes%20App/VN-american-hagwon.csv) 단일 파일에 병합 완료 (원본 임시 파일은 병합 후 정리).
+  - Supabase `voca_notes` 테이블에 BOOK IV 215행(전체 2,232행) 일괄 반영 완료.
+  - `index.html` 및 동기화 파일의 `BOOK IV` 목차를 활성화(`7 Chapters` 배지).
+
+### 📚 0-1) American Hagwon — BOOK III 전 챕터(Ch 1~18) 어휘 데이터 최종 완성 (총 617개 어휘)
 - **어휘 범위**: ID `1401` ~ `2017` (BOOK III 총 617개 행, 전체 누적 **2,017개 어휘**)
 - **챕터 구성 (Epigraph + 18개 챕터 전체 완성)**:
   - `Epigraph` (`b3q1`): 6개
@@ -119,7 +135,7 @@ Voca Notes App/
  ├── WONSEO SALON_VocaNotesApp/
 │   └── index.html                       # 메인 웹앱 소스 (동기화 복사본)
 ├── AmericanHagwon.jpg                   # 도서 표지 이미지
-├── VN-american-hagwon.csv               # 북1 + 북2 + 북3 통합 어휘 DB (2,017행, 단일 통합본)
+├── VN-american-hagwon.csv               # 북1 + 북2 + 북3 + 북4(Ch 1~7) 통합 어휘 DB (2,232행, 단일 통합본)
 ├── VN-american-hagwon - members.csv     # 회원 목록 및 로그인 비밀번호 (9명)
 ├── netlify.toml                         # Netlify 배포 및 보안 헤더 설정
 ├── supabase_security_setup.sql          # Supabase RLS 보안 및 RPC 로그인 함수 SQL
