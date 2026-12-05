@@ -1,8 +1,9 @@
 # 📋 원서살롱 Voca Notes App — 세션 핸드오프 (Handoff) 문서
 
-- **최종 업데이트**: 2026-11-30 00:02
+- **최종 업데이트**: 2026-12-05 21:43
 - **프로젝트**: 원서살롱 프라이빗 어휘 노트 & 플래시카드 웹앱 (`WONSEO SALON VOCA NOTES`)
-- **라이브 서비스 URL**: https://wonseo-salon.netlify.app/
+- **라이브 서비스 URL (주 사용)**: https://galaxy-eunhacho.github.io/wonseo-salon/ (GitHub Pages, 영구 무료)
+- **보조 서비스 URL**: https://wonseo-salon.netlify.app/ (Netlify, 크레딧 절약 모드)
 - **GitHub 저장소**: https://github.com/galaxy-eunhacho/wonseo-salon (`main` 브랜치)
 - **Supabase 프로젝트 ID**: `wvavbcozkqmrrflgcvlw`
 - **Netlify Site ID**: `aaa1ed83-f17d-4b23-9f63-16505e7ac58c`
@@ -10,22 +11,34 @@
 
 ---
 
-## 1. 📌 최근 완료된 작업 요약 (2026-11-30)
+## 1. 📌 최근 완료된 작업 요약 (2026-12-05)
 
-### 📚 0) American Hagwon — BOOK IV (Epigraph + Ch 1~7) 어휘 데이터 추가 및 목차 활성화 (총 215개 어휘)
-- **어휘 범위**: ID `2018` ~ `2232` (BOOK IV 215개 행, 전체 누적 **2,232개 어휘**)
+### 📱 0) 카카오톡 인앱 브라우저 외부 자동 전환 및 TTS 안내 개선 (GitHub Pages 단독 배포)
+- **카카오톡 외부 브라우저 자동 실행**: `<head>` 최상단에서 `KAKAOTALK` User-Agent 감지 시 `kakaotalk://web/openExternal?url=...`로 안드로이드(크롬/삼성 인터넷)·아이폰(사파리) 기본 브라우저를 즉시 열고, 400ms 후 인앱 탭을 깔끔하게 닫도록 적용. (안드로이드 WebView TTS 미지원 문제 원천 해소 및 로그인 유지 안정화)
+- **TTS 미지원 안내 문구 개선**: 네이버/밴드 등 기타 앱 내장 브라우저에서 TTS 불가 시 외부 브라우저로 여는 방법을 친절하게 안내하도록 문구 보강.
+- **Netlify 크레딧 절약 배포**: `push_to_github.ps1`에 `-SkipNetlify` 옵션을 추가해 `[skip netlify]` 태그로 Netlify 빌드는 건너뛰고(0 크레딧), GitHub Pages만 자동 배포되도록 구성.
+
+### 🔒 0-0) Supabase 보안 잠금(RLS) 및 안전 로그인 RPC 적용 검증 완료
+- `supabase_security_setup.sql`을 Supabase SQL Editor에서 실행 완료하여 `rls_disabled_in_public` 및 `sensitive_columns_exposed` 경고 원천 해결.
+- 검증 완료 항목:
+  - 외부 익명 키(`anon`)로 `members` 테이블 직접 조회 시 `0건` 반환 (비밀번호 노출 완전 차단).
+  - 외부 익명 키로 `voca_notes` 수정(`PATCH`) 시도 시 `0건` 차단 (읽기 전용 유지).
+  - `verify_member_login` RPC 함수로 실제 회원 로그인 정상 동작 및 `Password` 필드 제외(`Name, is_active, auth_american, auth_pachinko`만 반환) 확인 완료.
+
+### 📚 0-0) American Hagwon — BOOK IV (Epigraph + Ch 1~7) 어휘 데이터 추가 및 중복 정리 (총 182개 어휘)
+- **어휘 범위**: ID `2018` ~ `2199` (BOOK IV 182개 행, 전체 누적 **2,199개 어휘**)
 - **챕터 구성 (Epigraph + 7개 챕터)**:
   - `Epigraph` (`b4q1`): 1개
-  - `Ch 1. The Rose Salon` (`b4c1`): 22개
-  - `Ch 2. Compromise` (`b4c2`): 27개
-  - `Ch 3. Turns` (`b4c3`): 31개
-  - `Ch 4. Hagwon Expansion` (`b4c4`): 37개
-  - `Ch 5. College Tour` (`b4c5`): 34개
-  - `Ch 6. Peter's House` (`b4c6`): 27개
-  - `Ch 7. Nomination` (`b4c7`): 36개
+  - `Ch 1. The Rose Salon` (`b4c1`): 21개
+  - `Ch 2. Compromise` (`b4c2`): 24개
+  - `Ch 3. Turns` (`b4c3`): 25개
+  - `Ch 4. Hagwon Expansion` (`b4c4`): 28개
+  - `Ch 5. College Tour` (`b4c5`): 26개
+  - `Ch 6. Peter's House` (`b4c6`): 24개
+  - `Ch 7. Nomination` (`b4c7`): 33개
 - **DB 및 파일 반영**:
-  - `VN-american-hagwon-Book IV-Ch1-7.csv`의 215개 어휘를 ID `2018`~`2232`로 연속 부여하여 [VN-american-hagwon.csv](file:///c:/Users/USER/Documents/%EC%9B%90%EC%84%9C%EC%82%B4%EB%A1%B1/Voca%20Notes%20App/VN-american-hagwon.csv) 단일 파일에 병합 완료 (원본 임시 파일은 병합 후 정리).
-  - Supabase `voca_notes` 테이블에 BOOK IV 215행(전체 2,232행) 일괄 반영 완료.
+  - `VN-american-hagwon-Book IV-Ch1-7.csv` 병합 및 이전 챕터와 동일 의미로 중복되는 단어 33개(Book I~III 중복 32개 + Book IV 내부 중복 `overhead` 1개)를 제거하여 ID `2018`~`2199`로 연속 재정렬 후 [VN-american-hagwon.csv](file:///c:/Users/USER/Documents/%EC%9B%90%EC%84%9C%EC%82%B4%EB%A1%B1/Voca%20Notes%20App/VN-american-hagwon.csv) 단일 파일에 반영 완료.
+  - Supabase `voca_notes` 테이블에 BOOK IV 182행(전체 2,199행) 일괄 반영 완료.
   - `index.html` 및 동기화 파일의 `BOOK IV` 목차를 활성화(`7 Chapters` 배지).
 
 ### 📚 0-1) American Hagwon — BOOK III 전 챕터(Ch 1~18) 어휘 데이터 최종 완성 (총 617개 어휘)
@@ -135,7 +148,7 @@ Voca Notes App/
  ├── WONSEO SALON_VocaNotesApp/
 │   └── index.html                       # 메인 웹앱 소스 (동기화 복사본)
 ├── AmericanHagwon.jpg                   # 도서 표지 이미지
-├── VN-american-hagwon.csv               # 북1 + 북2 + 북3 + 북4(Ch 1~7) 통합 어휘 DB (2,232행, 단일 통합본)
+├── VN-american-hagwon.csv               # 북1 + 북2 + 북3 + 북4(Ch 1~7) 통합 어휘 DB (2,199행, 단일 통합본)
 ├── VN-american-hagwon - members.csv     # 회원 목록 및 로그인 비밀번호 (9명)
 ├── netlify.toml                         # Netlify 배포 및 보안 헤더 설정
 ├── supabase_security_setup.sql          # Supabase RLS 보안 및 RPC 로그인 함수 SQL

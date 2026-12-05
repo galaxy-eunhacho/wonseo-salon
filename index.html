@@ -12,6 +12,22 @@
     <meta property="og:description" content="원서살롱 멤버 전용 프라이빗 어휘 노트">
     <meta property="og:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTf-1jIB1an2KRoLIUiABSriowdWcBdh3FGveEDPg6fWw&s=10">
 
+    <!-- 카카오톡 인앱 브라우저 접속 시 외부 기본 브라우저(크롬/삼성 인터넷/사파리)로 자동 전환 -->
+    <script>
+        (function() {
+            var ua = navigator.userAgent || '';
+            if (/kakaotalk/i.test(ua)) {
+                var targetUrl = window.location.href;
+                window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(targetUrl);
+                setTimeout(function() {
+                    window.location.href = /iphone|ipad|ipod/i.test(ua)
+                        ? 'kakaoweb://closeBrowser'
+                        : 'kakaotalk://inappbrowser/close';
+                }, 400);
+            }
+        })();
+    </script>
+
     <!-- Pretendard Font -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <!-- Supabase JS -->
@@ -1330,7 +1346,7 @@
 
         function speakText(text, triggerEl) {
             if (!('speechSynthesis' in window)) {
-                alert('현재 브라우저 환경에서는 발음 듣기(TTS) 기능을 지원하지 않습니다.');
+                alert('현재 앱 내 브라우저에서는 발음 듣기(TTS) 기능이 제한됩니다.\n화면 메뉴(⋮)에서 "다른 브라우저로 열기"(크롬/삼성 인터넷/사파리)로 열어주세요.');
                 return;
             }
 
