@@ -1,6 +1,6 @@
 # 📋 원서살롱 Voca Notes App — 세션 핸드오프 (Handoff) 문서
 
-- **최종 업데이트**: 2026-12-30 20:58
+- **최종 업데이트**: 2026-12-30 21:59
 - **프로젝트**: 원서살롱 프라이빗 어휘 노트 & 플래시카드 웹앱 (`WONSEO SALON VOCA NOTES`)
 - **라이브 서비스 URL (주 사용)**: https://galaxy-eunhacho.github.io/wonseo-salon/ (GitHub Pages, 영구 무료)
 - **보조 서비스 URL**: https://wonseo-salon.netlify.app/ (Netlify, 크레딧 절약 모드)
@@ -20,6 +20,8 @@
   - `Ch 8. Repatriation` (`b5c8`): 72개
   - `Ch 9. Whale` (`b5c9`): 50개
   - `Ch 10. Return` (`b5c10`): 74개
+- **브라질 포르투갈어(`pt-BR`) 원어민 발음 TTS 지원**:
+  - `Bom Retiro`, `obrigada`, `ajuda`, `por favor` 및 뜻에 `포르투갈어`가 포함된 항목은 자동으로 브라질 포르투갈어(`pt-BR`)로 발음되도록 업그레이드 (1순위: 브라우저 내장 `pt-BR` 음성 ➔ 2순위: 온라인 `pt-BR` 오디오 폴백 ➔ 3순위: 기본 음성 안전장치).
 - **DB 및 배포 반영**:
   - [VN-american-hagwon.csv](file:///c:/Users/USER/Documents/%EC%9B%90%EC%84%9C%EC%82%B4%EB%A1%B1/Voca%20Notes%20App/VN-american-hagwon.csv) 단일 파일 병합(총 **3,250행**) 및 임시 파일 정리.
   - Supabase `voca_notes` 테이블에 196행 적재 (BOOK V 546행, 전체 3,250행).
