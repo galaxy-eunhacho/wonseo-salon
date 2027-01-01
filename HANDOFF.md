@@ -1,6 +1,6 @@
 # 📋 원서살롱 Voca Notes App — 세션 핸드오프 (Handoff) 문서
 
-- **최종 업데이트**: 2026-12-30 21:59
+- **최종 업데이트**: 2027-01-01 17:34
 - **프로젝트**: 원서살롱 프라이빗 어휘 노트 & 플래시카드 웹앱 (`WONSEO SALON VOCA NOTES`)
 - **라이브 서비스 URL (주 사용)**: https://galaxy-eunhacho.github.io/wonseo-salon/ (GitHub Pages, 영구 무료)
 - **보조 서비스 URL**: https://wonseo-salon.netlify.app/ (Netlify, 크레딧 절약 모드)
@@ -11,9 +11,25 @@
 
 ---
 
-## 1. 📌 최근 완료된 작업 요약 (2026-12-30)
+## 1. 📌 최근 완료된 작업 요약 (2027-01-01)
 
-### 📚 0) American Hagwon — BOOK V Ch 8~10 추가 및 중복 정리 (신규 196개, BOOK V 총 546개 / 전체 누적 3,250개)
+### 🎉 0) American Hagwon — BOOK V Ch 11~17 완결 추가 및 중복 정리 (신규 290개, BOOK V 총 836개 / 전권 총 3,540개)
+- **신규 추가 어휘 범위**: ID `3251` ~ `3540` (원본 364개 중 동일 의미 중복 74개 제거, 다의어 6개 `get on`, `bail`, `discipline`, `plot`, `skim`, `breeding` 유지 ➔ **290개 신규 추가**)
+- **신규 추가 챕터 구성 (BOOK V Epigraph + 17개 챕터, 총 836개)**:
+  - `Epigraph` (`b5q1`) ~ `Ch 10. Return` (`b5c10`): 546개
+  - `Ch 11. Trust` (`b5c11`): 45개
+  - `Ch 12. Cleanup` (`b5c12`): 44개
+  - `Ch 13. Rosetta Stone` (`b5c13`): 54개
+  - `Ch 14. Friend` (`b5c14`): 49개
+  - `Ch 15. Liberation` (`b5c15`): 33개
+  - `Ch 16. Information` (`b5c16`): 44개
+  - `Ch 17. Repechage` (`b5c17`): 21개
+- **DB 및 배포 반영**:
+  - [VN-american-hagwon.csv](file:///c:/Users/USER/Documents/%EC%9B%90%EC%84%9C%EC%82%B4%EB%A1%B1/Voca%20Notes%20App/VN-american-hagwon.csv) 단일 파일 병합(총 **3,540행**) 및 임시 파일 정리.
+  - Supabase `voca_notes` 테이블에 290행 적재 (BOOK V 836행, 전권 누적 3,540행).
+  - `index.html` 및 동기화 파일의 `BOOK V` 목차를 `Ch 17. Repechage`까지 확장(`17 Chapters` 배지) 후 `-SkipNetlify` 옵션으로 GitHub Pages 단독 배포 (Netlify 크레딧 0 소모).
+
+### 📚 0-0) American Hagwon — BOOK V Ch 8~10 추가 및 브라질 포르투갈어 TTS 지원 (BOOK V 546개 / 누적 3,250개)
 - **신규 추가 어휘 범위**: ID `3055` ~ `3250` (원본 234개 중 이전 권 동일 의미 중복 38개 제거, 다의어 7개 및 Ch 9 제목 단어 `whale` 유지 ➔ **196개 신규 추가**)
 - **신규 추가 챕터 구성 (BOOK V Epigraph + 10개 챕터, 총 546개)**:
   - `Epigraph` (`b5q1`) ~ `Ch 7. American Hagwon` (`b5c7`): 350개
@@ -206,7 +222,7 @@ Voca Notes App/
  ├── WONSEO SALON_VocaNotesApp/
 │   └── index.html                       # 메인 웹앱 소스 (동기화 복사본)
 ├── AmericanHagwon.jpg                   # 도서 표지 이미지
-├── VN-american-hagwon.csv               # 북1~북5(Ch 1~10) 통합 어휘 DB (3,250행, 단일 통합본)
+├── VN-american-hagwon.csv               # 북1~북5(Ch 1~17) 완결 통합 어휘 DB (3,540행, 단일 통합본)
 ├── VN-american-hagwon - members.csv     # 회원 목록 및 로그인 비밀번호 (9명)
 ├── netlify.toml                         # Netlify 배포 및 보안 헤더 설정
 ├── supabase_security_setup.sql          # Supabase RLS 보안 및 RPC 로그인 함수 SQL
